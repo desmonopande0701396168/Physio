@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Physio-Center</title>
+<!-- Favicon -->
+<link rel="icon" href="logo.jpg" type="image/jpeg" />
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet"/>
+<style>
+/* Reset styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body styles */
+body {
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1.6;
+  background-color: #f8fbf8;
+  color: black;
+}
+
+/* Header styles */
+header {
+  background-color: #fff;
+  padding: 10px 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 10;
+}
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.site-logo {
+  height: 60px;
+}
+img.darken-img {
+  filter: brightness(70%);
+  opacity: 0.9;
+  transition: filter 1s ease, opacity 1s ease;
+}
+img.darken-img:hover {
+  filter: brightness(50%);
+  opacity: 0.8;
+}
+nav {
+  position: relative;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 23px;
+  align-items: center;
+}
+.nav-links li a {
+  text-decoration: none;
+  color: green;
+  font-weight: 700;
+}
+.nav-links li a:hover {
+  color: lightseagreen;
+}
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Responsive menu */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background-color: #fff;
+    flex-direction: column;
+    width: 200px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    display: none;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* Hero section with background slideshow, overlay, dark and blurry effect */
+.hero {
+  height: 65vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-image: url('jpg.1.jpg');
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  color: #fff;
+  text-align: center;
+  padding: 0 20px;
+  padding-bottom: 30px;
+  transition: background-image 1s ease;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Slightly darker overlay to enhance darkness */
+  background-color: rgba(0, 0, 0, 0.6);
+  /* Reduced blurring for clarity, but still blurry */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1;
+}
+.hero > .hero-overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin-bottom: 20px;
+}
+
+/* Footer styles - unchanged */
+footer {
+  background: #222;
+  color: #fff;
+  padding: 20px;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+footer div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  width: 100%;
+  margin-bottom: 20px;
+}
+footer h3 {
+  margin-bottom: 10px;
+}
+footer p, footer li {
+  margin-bottom: 8px;
+}
+footer ul {
+  list-style: none;
+  padding: 0;
+}
+footer a {
+  color: #fff;
+  text-decoration: none;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+footer input[type="email"] {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+footer button {
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px;
+  background-color: #009688;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+}
+footer button:hover {
+  background-color: #00796b;
+}
+section {
+  margin-top: 0;
+}
+
+/* Skills grid with darker background and 3x2 layout, smaller size */
+#skills {
+  background-color: burlywood;
+  padding: 20px 20px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 20px;
+  padding: 10px;
+}
+.card {
+  background: blur;
+  border-radius: 10px;
+  padding: 8px;
+  height: 120px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  font-size: 0.9em;
+}
+.card:hover {
+  box-shadow: 0 0 20px 4px rgba(255, 215, 0, 0.8);
+  transform: translateY(-3px);
+}
+.card .card-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+.card .card-details {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  font-size: 0.85em;
+  text-align: center;
+}
+.card:hover .card-details {
+  opacity: 1;
+  max-height: 800px;
+}
+.card i {
+  font-size: 1.8em;
+  color: #009688;
+  margin-bottom: 8px;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="nav-container">
+    <div class="logo">
+      <img src="logo.jpg" alt="Your Logo" class="site-logo darken-img" />
+    </div>
+    <nav>
+      <div class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services main page.html">Services main page</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero background slideshow with overlay, less blurry, darker -->
+<section class="hero" id="hero">
+  <div class="hero-overlay">
+    <h1>Your Path to Wellness Starts Here</h1>
+    <p>Physiotherapy & Sports Injury Recovery</p>
+  </div>
+</section>
+
+<!-- Skills in 3x2 grid with darker background, smaller size -->
+<section id="skills">
+  <h2 style="text-align:center; margin-top:20px;">Skills Acquired</h2>
+  <p style="text-align:center;">Building a website is a comprehensive process that allows you to develop a variety of valuable skills, including:</p>
+  <div class="cards">
+    <!-- 6 Skills to fill 3x2 grid -->
+    <div class="card">
+      <div class="card-content">
+        <i class="fas fa-code"></i>
+      </div>
+      <div class="card-details">
+        <h3 style="margin-bottom:10px;">HTML & Semantic Markup</h3>
+        <p>Structuring web pages with HTML tags and semantic elements for better accessibility.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <i class="fas fa-paint-brush"></i>
+      </div>
+      <div class="card-details">
+        <h3 style="margin-bottom:10px;">CSS & Styling</h3>
+        <p>Designing layouts with CSS for visual appeal and responsiveness.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <i class="fas fa-mobile-alt"></i>
+      </div>
+      <div class="card-details">
+        <h3 style="margin-bottom:10px;">Responsive Design</h3>
+        <p>Making your website adaptable to different devices.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <i class="fas fa-lightbulb"></i>
+      </div>
+      <div class="card-details">
+        <h3 style="margin-bottom:10px;">JavaScript & Interactivity</h3>
+        <p>Adding dynamic features and interactivity.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <i class="fas fa-tools"></i>
+      </div>
+      <div class="card-details">
+        <h3 style="margin-bottom:10px;">Frontend Frameworks</h3>
+        <p>Utilizing tools like Bootstrap and React.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <div class="card-details">
+        <h3 style="margin-bottom:10px;">UI/UX Principles</h3>
+        <p>Designing user-friendly interfaces.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects/Portfolio -->
+<section id="projects" style="background-color:#f1f1f1;">
+  <!-- Content can go here -->
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>
+    <div>
+      <p><i class="fas fa-map-marker-alt"></i> Nairobi-Mathare 4A</p>
+      <p><i class="fas fa-phone"></i> +254 701396168</p>
+      <p><i class="fas fa-envelope"></i> @desmonopande@gmail.com</p>
+    </div>
+  </div>
+  <div style="text-align:center; padding:10px; background-color:grey;">
+    <p>&copy; 2026 Physiotherapy & Sports Injury Center. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+// Background slideshow with multiple images
+const heroSection = document.getElementById('hero');
+const images = ['jpg.1.jpg', 'jpg.3.jpg', 'jpg.003.jpg', 'jpg.16.jpg'];
+let currentImageIndex = 0;
+
+function changeBackground() {
+  heroSection.style.backgroundImage = 'url(' + images[currentImageIndex] + ')';
+  currentImageIndex = (currentImageIndex + 1) % images.length;
+}
+
+// Initialize with the first image
+changeBackground();
+
+// Change background every 14 seconds
+setInterval(changeBackground, 14000);
+</script>
+</body>
+</html>
