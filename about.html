@@ -1,296 +1,2061 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>About - Physio-Center</title>
-<!-- Favicon -->
-<link rel="icon" href="logo.jpg" type="image/jpeg" />
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | PhysioCenter</title>
+
+<link rel="icon" href="logo.jpg" type="image/jpeg">
+
 <style>
-  body {
-    font-family: 'Open Sans', sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-  }
 
-  /* Header styles */
-  header {
-    background-color:#006666; 
-    padding:15px; 
-    color:#fff;
-    text-align: center;
-  }
-  /* Logo styles */
-  .site-logo {
-    width: 100px; /* Adjust size as needed */
-    height: auto;
-    display: block;
-    margin: 10px auto; /* Center horizontally with some margin */
-    border-radius: 4px; /* Optional: rounded corners */
-    border: 2px solid #ccc; /* Optional: border for visibility */
-  }
-  header h1 {
-    margin:0; 
-    margin-top:10px;
-  }
+/* =========================================================
+   RESET
+========================================================= */
 
-  /* Navbar styles */
-  .navbar {
-    background-color: grey;
-    padding: 15px 20px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  }
-  .nav-links {
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-  }
-  .nav-links li {
-    margin: 0 20px;
-  }
-  .nav-links a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    font-family: 'Arial', sans-serif;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: background-color 0.3s, color 0.3s;
-  }
-  .nav-links a:hover {
-    background-color: #575757;
-    color: #ffffff;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  main {
-    padding: 20px;
-  }
+html {
+  scroll-behavior: smooth;
+}
 
-  h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #006666;
-  }
+body {
+  font-family: Arial, sans-serif;
+  background: #0F172A;
+  color: white;
+  line-height: 1.6;
+  transition: background 0.5s ease, color 0.5s ease;
+}
 
-  /* Container for the cards grid */
-.cards-grid {
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+  background: #111827;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+.site-logo {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #14F1D9;
+  margin-bottom: 8px;
+  transition: 0.4s ease;
+}
+
+.site-logo:hover {
+  transform: scale(1.06);
+}
+
+header h1 {
+  color: #14F1D9;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.navbar {
+  background: #111827;
+  padding: 12px 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  position: relative;
+  z-index: 1000;
+}
+
+.nav-links {
+  list-style: none;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  display: block;
+  padding: 10px 18px;
+  background: #1E293B;
+  color: white;
+  text-decoration: none;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: #14F1D9;
+  color: #0F172A;
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SERVICES DROPDOWN
+========================================================= */
+
+.services-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  width: 220px;
+  background: #111827;
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.25s ease;
+  z-index: 9999;
+}
+
+.services-item:hover .services-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.services-dropdown a {
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  border-radius: 8px;
+}
+
+.services-dropdown a:hover {
+  background: #14F1D9;
+  color: #0F172A;
+  transform: none;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 35px 25px 50px;
+}
+
+
+/* =========================================================
+   MODE SELECTOR
+========================================================= */
+
+.mode-container {
+  max-width: 900px;
+  margin: 25px auto 40px;
+  padding: 18px;
+  background: #111827;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mode-title {
+  width: 100%;
+  text-align: center;
+  color: #CBD5E1;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.mode-button {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.mode-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+}
+
+.dark-btn {
+  background: #0F172A;
+  color: white;
+  border: 1px solid #475569;
+}
+
+.red-btn {
+  background: #DC2626;
+  color: white;
+}
+
+.green-btn {
+  background: #16A34A;
+  color: white;
+}
+
+.health-btn {
+  background: #0EA5E9;
+  color: white;
+}
+
+
+/* =========================================================
+   PAGE HERO
+========================================================= */
+
+.about-hero {
+  position: relative;
+  min-height: 380px;
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 45px;
+
+  background:
+    linear-gradient(
+      rgba(15,23,42,0.72),
+      rgba(15,23,42,0.78)
+    ),
+    url("jpg.16.jpg") center/cover no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+
+.hero-content {
+  max-width: 850px;
+  padding: 35px;
+}
+
+.hero-content span {
+  display: inline-block;
+  background: rgba(20,241,217,0.15);
+  border: 1px solid #14F1D9;
+  color: #14F1D9;
+  padding: 7px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.hero-content h2 {
+  font-size: 46px;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.hero-content p {
+  color: #CBD5E1;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   SECTION TITLES
+========================================================= */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  color: #14F1D9;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: #94A3B8;
+  max-width: 700px;
+  margin: auto;
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.introduction {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 60px;
+  align-items: stretch;
+}
+
+.intro-image {
+  overflow: hidden;
+  border-radius: 20px;
+  min-height: 350px;
+}
+
+.intro-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  object-fit: cover;
+  display: block;
+  transition: 0.5s ease;
+}
+
+.intro-image:hover img {
+  transform: scale(1.04);
+}
+
+.intro-text {
+  background: #1E293B;
+  border-radius: 20px;
+  padding: 35px;
+  border-left: 4px solid #14F1D9;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.22);
+}
+
+.intro-text h3 {
+  color: #14F1D9;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.intro-text p {
+  color: #CBD5E1;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   MISSION / VISION / PURPOSE
+========================================================= */
+
+.core-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 60px;
+}
+
+.core-card {
+  background: #1E293B;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 7px 20px rgba(0,0,0,0.25);
+  transition: 0.35s ease;
+}
+
+.core-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(20,241,217,0.16);
+}
+
+.core-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.core-content {
+  padding: 22px;
+}
+
+.core-content h3 {
+  color: #14F1D9;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.core-content p {
+  color: #CBD5E1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   APPROACH SECTION
+========================================================= */
+
+.approach-section {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 30px;
+  margin-bottom: 60px;
+  align-items: stretch;
+}
+
+.approach-content {
+  background: #1E293B;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.22);
+}
+
+.approach-content h2 {
+  color: #14F1D9;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.approach-content p {
+  color: #CBD5E1;
+  margin-bottom: 18px;
+}
+
+.approach-list {
+  list-style: none;
+  margin-top: 15px;
+}
+
+.approach-list li {
+  background: #172033;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  color: #CBD5E1;
+  border-left: 3px solid #14F1D9;
+}
+
+.approach-image {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.approach-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* =========================================================
+   WHAT YOU CAN EXPECT
+========================================================= */
+
+.expect-section {
+  margin-bottom: 60px;
+}
+
+.expect-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.expect-card {
+  background: #1E293B;
+  padding: 25px 20px;
+  text-align: center;
+  border-radius: 16px;
+  border-top: 3px solid #14F1D9;
+  transition: 0.3s ease;
+}
+
+.expect-card:hover {
+  transform: translateY(-6px);
+  background: #243247;
+}
+
+.expect-number {
+  font-size: 27px;
+  font-weight: bold;
+  color: #14F1D9;
+  margin-bottom: 10px;
+}
+
+.expect-card h3 {
+  color: white;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.expect-card p {
+  color: #94A3B8;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   FOUNDER SECTION
+========================================================= */
+
+.founder-section {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 35px;
+  background: #1E293B;
+  border-radius: 22px;
+  padding: 30px;
+  margin-bottom: 60px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  align-items: center;
+}
+
+.founder-image {
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.founder-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  transition: 0.5s ease;
+}
+
+.founder-image:hover img {
+  transform: scale(1.03);
+}
+
+.founder-content h2 {
+  color: #14F1D9;
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+.founder-content h3 {
+  color: white;
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.founder-content p {
+  color: #CBD5E1;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   FOCUS SECTION
+========================================================= */
+
+.focus-section {
+  margin-bottom: 60px;
+}
+
+.focus-box {
+  background:
+    linear-gradient(
+      135deg,
+      #1E293B,
+      #172033
+    );
+
+  border-radius: 20px;
+  padding: 35px;
+  border: 1px solid rgba(20,241,217,0.15);
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.focus-item {
+  text-align: center;
+  padding: 20px 12px;
+  background: #0F172A;
+  border-radius: 14px;
+  transition: 0.3s ease;
+}
+
+.focus-item:hover {
+  transform: translateY(-5px);
+  border: 1px solid #14F1D9;
+}
+
+.focus-item h3 {
+  color: #14F1D9;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.focus-item p {
+  color: #94A3B8;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   QUOTE
+========================================================= */
+
+.quote-box {
+  max-width: 900px;
+  margin: 0 auto 55px;
+  padding: 30px;
+  background: #1E293B;
+  border-left: 5px solid #14F1D9;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.quote-box p {
+  text-align: center;
+  color: #CBD5E1;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   IMAGE GALLERY
+========================================================= */
+
+.gallery-section {
+  margin-bottom: 40px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
   gap: 20px;
 }
 
-/* Card styles */
-.card {
-  background: #fff;
-  width: 250px;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+.gallery-item {
+  height: 300px;
+  border-radius: 18px;
   overflow: hidden;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
 }
 
-.card:hover {
-  transform: scale(1.02);
+.gallery-item.large {
+  height: 380px;
 }
 
-/* Updated image styles inside the card to reduce size and make uniform */
-.card-img {
+.gallery-item img {
   width: 100%;
-  height: 150px; /* fixed height for uniformity */
-  object-fit: cover; /* crop to fill the box without distortion */
-  border-radius: 4px; /* optional rounded corners */
-  margin-top: 10px; /* spacing from top */
-}
-
-/* Card content styles */
-.card-content {
-  padding: 10px;
-  text-align: center;
-}
-
-.card-content h3 {
-  margin: 10px 0 5px 0;
-  font-size: 1.1em;
-  color: #004d4d;
-}
-
-.brief {
-  font-size: 0.9em;
-  color: #555;
-}
-
-/* Expanded details section */
-.details {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.5s ease, padding 0.3s;
-  padding: 0 10px;
-  background-color: #f9f9f9;
-}
-
-/* Show details on hover of the card */
-.card:hover .details {
-  max-height: 1000px;
-  padding: 10px;
-}
-
-.details p {
-  margin: 0 0 10px 0;
-  font-size: 0.95em;
-  line-height: 1.6;
-  color: #333;
-}
-
-/* Images section styles outside the card (if used elsewhere) */
-.image-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 20px;
-}
-
-.image-container img {
-  width: 48%;
-  border-radius: 8px;
+  height: 100%;
   object-fit: cover;
+  display: block;
+  transition: 0.5s ease;
 }
 
-@media(max-width: 600px) {
-  .image-container img {
-    width: 100%;
-  }
-  .card {
-    width: 100%;
-  }
+.gallery-item:hover img {
+  transform: scale(1.05);
 }
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.back-button {
+  display: block;
+  width: fit-content;
+  margin: 40px auto 0;
+  padding: 12px 25px;
+  background: #14F1D9;
+  color: #0F172A;
+  text-decoration: none;
+  border-radius: 11px;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.back-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(20,241,217,0.45);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+  background: #111827;
+  color: #CBD5E1;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 30px;
+}
+
+footer strong {
+  color: #14F1D9;
+}
+
+
+/* =========================================================
+   RED MODE
+========================================================= */
+
+body.red-mode {
+  background: #2B0A0A;
+  color: white;
+}
+
+body.red-mode header,
+body.red-mode .navbar,
+body.red-mode .mode-container,
+body.red-mode footer {
+  background: #3B0D0D;
+}
+
+body.red-mode .nav-links a {
+  background: #5B1111;
+}
+
+body.red-mode .nav-links a:hover,
+body.red-mode .nav-links a.active {
+  background: #EF4444;
+  color: white;
+}
+
+body.red-mode .services-dropdown {
+  background: #3B0D0D;
+}
+
+body.red-mode .services-dropdown a:hover {
+  background: #EF4444;
+  color: white;
+}
+
+body.red-mode .site-logo {
+  border-color: #EF4444;
+}
+
+body.red-mode header h1,
+body.red-mode .hero-content span,
+body.red-mode .section-heading h2,
+body.red-mode .intro-text h3,
+body.red-mode .core-content h3,
+body.red-mode .approach-content h2,
+body.red-mode .expect-number,
+body.red-mode .founder-content h2,
+body.red-mode .focus-item h3 {
+  color: #FF6B6B;
+}
+
+body.red-mode .intro-text,
+body.red-mode .core-card,
+body.red-mode .approach-content,
+body.red-mode .expect-card,
+body.red-mode .founder-section,
+body.red-mode .focus-box,
+body.red-mode .quote-box {
+  background: #451313;
+}
+
+body.red-mode .approach-list li,
+body.red-mode .focus-item {
+  background: #351010;
+}
+
+body.red-mode .quote-box {
+  border-color: #EF4444;
+}
+
+body.red-mode .back-button {
+  background: #EF4444;
+  color: white;
+}
+
+
+/* =========================================================
+   GREEN MODE
+========================================================= */
+
+body.green-mode {
+  background: #082C1A;
+  color: white;
+}
+
+body.green-mode header,
+body.green-mode .navbar,
+body.green-mode .mode-container,
+body.green-mode footer {
+  background: #0B3D26;
+}
+
+body.green-mode .nav-links a {
+  background: #14532D;
+}
+
+body.green-mode .nav-links a:hover,
+body.green-mode .nav-links a.active {
+  background: #22C55E;
+  color: #052E16;
+}
+
+body.green-mode .services-dropdown {
+  background: #0B3D26;
+}
+
+body.green-mode .services-dropdown a:hover {
+  background: #22C55E;
+  color: #052E16;
+}
+
+body.green-mode .site-logo {
+  border-color: #22C55E;
+}
+
+body.green-mode header h1,
+body.green-mode .hero-content span,
+body.green-mode .section-heading h2,
+body.green-mode .intro-text h3,
+body.green-mode .core-content h3,
+body.green-mode .approach-content h2,
+body.green-mode .expect-number,
+body.green-mode .founder-content h2,
+body.green-mode .focus-item h3 {
+  color: #4ADE80;
+}
+
+body.green-mode .intro-text,
+body.green-mode .core-card,
+body.green-mode .approach-content,
+body.green-mode .expect-card,
+body.green-mode .founder-section,
+body.green-mode .focus-box,
+body.green-mode .quote-box {
+  background: #124B2C;
+}
+
+body.green-mode .approach-list li,
+body.green-mode .focus-item {
+  background: #0D3A22;
+}
+
+body.green-mode .quote-box {
+  border-color: #22C55E;
+}
+
+body.green-mode .back-button {
+  background: #22C55E;
+  color: #052E16;
+}
+
+
+/* =========================================================
+   HEALTH MODE
+   NO FALLING ICONS
+========================================================= */
+
+body.health-mode {
+  background:
+    radial-gradient(
+      circle at top,
+      #0E7490,
+      #082F49 45%,
+      #020617 100%
+    );
+  color: white;
+}
+
+body.health-mode header,
+body.health-mode footer {
+  background: rgba(8,47,73,0.92);
+}
+
+body.health-mode .navbar,
+body.health-mode .mode-container {
+  background: rgba(8,47,73,0.90);
+}
+
+body.health-mode header h1 {
+  color: #7DD3FC;
+}
+
+body.health-mode .site-logo {
+  border-color: #38BDF8;
+}
+
+body.health-mode .nav-links a {
+  background: rgba(14,116,144,0.85);
+}
+
+body.health-mode .nav-links a:hover,
+body.health-mode .nav-links a.active {
+  background: #38BDF8;
+  color: #082F49;
+}
+
+body.health-mode .services-dropdown {
+  background: rgba(8,47,73,0.98);
+}
+
+body.health-mode .services-dropdown a:hover {
+  background: #38BDF8;
+  color: #082F49;
+}
+
+body.health-mode .mode-title {
+  color: #BAE6FD;
+}
+
+body.health-mode .hero-content span,
+body.health-mode .section-heading h2,
+body.health-mode .intro-text h3,
+body.health-mode .core-content h3,
+body.health-mode .approach-content h2,
+body.health-mode .expect-number,
+body.health-mode .founder-content h2,
+body.health-mode .focus-item h3 {
+  color: #7DD3FC;
+}
+
+body.health-mode .hero-content span {
+  border-color: #38BDF8;
+  background: rgba(56,189,248,0.12);
+}
+
+body.health-mode .intro-text,
+body.health-mode .core-card,
+body.health-mode .approach-content,
+body.health-mode .expect-card,
+body.health-mode .founder-section,
+body.health-mode .focus-box,
+body.health-mode .quote-box {
+  background: rgba(8,47,73,0.90);
+  backdrop-filter: blur(5px);
+}
+
+body.health-mode .approach-list li,
+body.health-mode .focus-item {
+  background: rgba(12,74,110,0.90);
+}
+
+body.health-mode .quote-box {
+  border-color: #38BDF8;
+}
+
+body.health-mode .back-button {
+  background: #38BDF8;
+  color: #082F49;
+}
+
+body.health-mode footer {
+  color: #BAE6FD;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .core-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .expect-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .focus-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .founder-section {
+    grid-template-columns: 300px 1fr;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  header {
+    padding: 18px 15px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  .site-logo {
+    width: 75px;
+    height: 75px;
+  }
+
+  .navbar {
+    padding: 10px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .nav-links a {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .services-dropdown {
+    position: static;
+    transform: none;
+    width: 100%;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    margin-top: 5px;
+    box-shadow: none;
+    background: #0F172A;
+  }
+
+  .services-item.services-open .services-dropdown {
+    display: block;
+  }
+
+  .services-item:hover .services-dropdown {
+    transform: none;
+  }
+
+  .services-dropdown a {
+    text-align: center;
+    margin-top: 5px;
+    background: #1E293B;
+  }
+
+  main {
+    padding: 20px 15px 40px;
+  }
+
+  .mode-container {
+    margin: 20px auto 30px;
+    padding: 15px 10px;
+  }
+
+  .mode-button {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .about-hero {
+    min-height: 350px;
+    border-radius: 17px;
+  }
+
+  .hero-content {
+    padding: 25px 18px;
+  }
+
+  .hero-content h2 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 26px;
+  }
+
+  .introduction,
+  .approach-section,
+  .founder-section {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-image,
+  .intro-image img {
+    min-height: 260px;
+    height: 260px;
+  }
+
+  .intro-text,
+  .approach-content {
+    padding: 25px;
+  }
+
+  .core-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .core-card img {
+    height: 210px;
+  }
+
+  .expect-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .approach-image img {
+    min-height: 300px;
+    height: 300px;
+  }
+
+  .founder-section {
+    padding: 20px;
+  }
+
+  .founder-image img {
+    height: 350px;
+  }
+
+  .focus-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item,
+  .gallery-item.large {
+    height: 260px;
+  }
+
+  .quote-box {
+    padding: 22px 18px;
+  }
+
+  .quote-box p {
+    font-size: 15px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL PHONES
+========================================================= */
+
+@media (max-width: 430px) {
+
+  .nav-links a {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .expect-grid,
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h2 {
+    font-size: 28px;
+  }
+
+  .mode-button {
+    padding: 8px 10px;
+  }
+
+}
+
 </style>
+
 </head>
+
+
 <body>
 
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
 <header>
-  <img src="logo.jpg" alt="Physio-Center Logo" class="site-logo" />
+
+  <img
+    src="logo.jpg"
+    alt="PhysioCenter Logo"
+    class="site-logo"
+  >
+
   <h1>PhysioCenter</h1>
+
 </header>
 
-<div class="navbar">
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav class="navbar">
+
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About Us</a></li>
-    <li><a href="services main page.html">Services main page</a></li>
-    <li><a href="contact.html">Contact Us</a></li>
+
+    <li>
+      <a href="opening.html">
+        Main
+      </a>
+    </li>
+
+    <li>
+      <a href="index.html">
+        Home
+      </a>
+    </li>
+
+    <li>
+      <a href="about.html" class="active">
+        About Us
+      </a>
+    </li>
+
+    <li class="services-item">
+
+      <a
+        href="services main page.html"
+        class="services-link"
+        id="servicesLink"
+      >
+        Services ▾
+      </a>
+
+      <div class="services-dropdown">
+
+        <a href="services main page.html">
+          Services
+        </a>
+
+        <a href="weekly exercises.html">
+          Weekly Exercises
+        </a>
+
+      </div>
+
+    </li>
+
+    <li>
+      <a href="contact.html">
+        Contact Us
+      </a>
+    </li>
+
   </ul>
+
+</nav>
+
+
+<!-- =========================================================
+     MODE SELECTOR
+========================================================= -->
+
+<div class="mode-container">
+
+  <div class="mode-title">
+    Enjoy Your Background Mode
+  </div>
+
+  <button
+    class="mode-button dark-btn"
+    onclick="setMode('dark')"
+  >
+    Dark
+  </button>
+
+  <button
+    class="mode-button red-btn"
+    onclick="setMode('red')"
+  >
+    Red
+  </button>
+
+  <button
+    class="mode-button green-btn"
+    onclick="setMode('green')"
+  >
+    Green
+  </button>
+
+  <button
+    class="mode-button health-btn"
+    onclick="setMode('health')"
+  >
+    Health
+  </button>
+
 </div>
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
 
 <main>
-  <h2>About Us</h2>
 
-  <div class="about-image" style="text-align:center;">
-    <img src="jpg.16.jpg" alt="Physiotherapy Session" style="width:100%; max-width:600px; border-radius:8px;">
-    <img src="jpg.1.jpg" alt="Physiotherapy Session" style="width:100%; max-width:600px; border-radius:8px;">
+
+  <!-- =======================================================
+       HERO
+  ======================================================== -->
+
+  <section class="about-hero">
+
+    <div class="hero-content">
+
+      <span>
+        ABOUT PHYSIOCENTER
+      </span>
+
+      <h2>
+        Supporting Your Journey Toward Recovery
+      </h2>
+
+      <p>
+        PhysioCenter is designed to provide accessible,
+        practical and easy-to-understand information about
+        sports injuries, rehabilitation, injury prevention
+        and physical recovery.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       INTRODUCTION
+  ======================================================== -->
+
+  <section class="introduction">
+
+    <div class="intro-image">
+
+      <img
+        src="jpg.16.jpg"
+        alt="Physiotherapy and rehabilitation"
+      >
+
+    </div>
+
+
+    <div class="intro-text">
+
+      <h3>
+        Who We Are
+      </h3>
+
+      <p>
+        PhysioCenter is a sports injury and rehabilitation
+        information platform created to help individuals
+        better understand injuries and the recovery process.
+      </p>
+
+      <p>
+        We bring together educational information about
+        common sports injuries, their possible causes,
+        prevention strategies, recovery approaches and
+        rehabilitation exercises.
+      </p>
+
+      <p>
+        Our goal is to make injury information easier to
+        understand and more accessible to athletes,
+        students, coaches and members of the community.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       PURPOSE / MISSION / VISION
+  ======================================================== -->
+
+  <section>
+
+    <div class="section-heading">
+
+      <h2>
+        Our Foundation
+      </h2>
+
+      <p>
+        The principles that guide everything we are building
+        at PhysioCenter.
+      </p>
+
+    </div>
+
+
+    <div class="core-grid">
+
+
+      <!-- PURPOSE -->
+
+      <article class="core-card">
+
+        <img
+          src="jpg.100.jpg"
+          alt="Purpose and goals"
+        >
+
+        <div class="core-content">
+
+          <h3>
+            Purpose & Goals
+          </h3>
+
+          <p>
+            We created this platform to provide a reliable
+            educational resource for people dealing with
+            sports injuries and physical recovery.
+          </p>
+
+          <p>
+            Our aim is to encourage injury awareness,
+            prevention, responsible rehabilitation and
+            healthier participation in sport.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- MISSION -->
+
+      <article class="core-card">
+
+        <img
+          src="jpg.300.jpg"
+          alt="Our mission"
+        >
+
+        <div class="core-content">
+
+          <h3>
+            Our Mission
+          </h3>
+
+          <p>
+            To empower individuals recovering from injuries
+            by providing practical information, guidance and
+            educational resources that support safer recovery.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- VISION -->
+
+      <article class="core-card">
+
+        <img
+          src="jpg.400.jpg"
+          alt="Our vision"
+        >
+
+        <div class="core-content">
+
+          <h3>
+            Our Vision
+          </h3>
+
+          <p>
+            To become a trusted and accessible resource for
+            sports injury education and rehabilitation,
+            helping individuals make informed decisions about
+            their physical well-being.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       OUR APPROACH
+  ======================================================== -->
+
+  <section class="approach-section">
+
+    <div class="approach-content">
+
+      <h2>
+        Our Approach
+      </h2>
+
+      <p>
+        Recovery is not exactly the same for everyone.
+        Different injuries, sports and individuals require
+        different approaches.
+      </p>
+
+      <p>
+        PhysioCenter therefore focuses on organizing
+        information in a way that helps users understand
+        their injury and identify appropriate areas of
+        rehabilitation.
+      </p>
+
+      <ul class="approach-list">
+
+        <li>
+          Evidence-informed educational information
+        </li>
+
+        <li>
+          Sport-specific injury information
+        </li>
+
+        <li>
+          Injury prevention strategies
+        </li>
+
+        <li>
+          Rehabilitation and recovery guidance
+        </li>
+
+        <li>
+          Practical exercise information
+        </li>
+
+        <li>
+          Encouragement to seek professional assessment
+          when necessary
+        </li>
+
+      </ul>
+
+    </div>
+
+
+    <div class="approach-image">
+
+      <img
+        src="jpg.500.jpg"
+        alt="Physiotherapy rehabilitation"
+      >
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       WHAT USERS CAN EXPECT
+  ======================================================== -->
+
+  <section class="expect-section">
+
+    <div class="section-heading">
+
+      <h2>
+        What You Can Expect
+      </h2>
+
+      <p>
+        PhysioCenter brings several areas of sports injury
+        education together in one organized platform.
+      </p>
+
+    </div>
+
+
+    <div class="expect-grid">
+
+
+      <div class="expect-card">
+
+        <div class="expect-number">
+          01
+        </div>
+
+        <h3>
+          Injury Education
+        </h3>
+
+        <p>
+          Understand common sports injuries and how they
+          can affect the body.
+        </p>
+
+      </div>
+
+
+      <div class="expect-card">
+
+        <div class="expect-number">
+          02
+        </div>
+
+        <h3>
+          Prevention
+        </h3>
+
+        <p>
+          Learn practical strategies that can help reduce
+          injury risks.
+        </p>
+
+      </div>
+
+
+      <div class="expect-card">
+
+        <div class="expect-number">
+          03
+        </div>
+
+        <h3>
+          Recovery
+        </h3>
+
+        <p>
+          Explore general recovery information and
+          rehabilitation approaches.
+        </p>
+
+      </div>
+
+
+      <div class="expect-card">
+
+        <div class="expect-number">
+          04
+        </div>
+
+        <h3>
+          Exercises
+        </h3>
+
+        <p>
+          Explore organized exercise guidance based on
+          sports and injury categories.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       FOUNDER
+  ======================================================== -->
+
+  <section class="founder-section">
+
+    <div class="founder-image">
+
+      <img
+        src="owner.jpeg"
+        alt="Christopher Opande - Founder"
+      >
+
+    </div>
+
+
+    <div class="founder-content">
+
+      <h2>
+        The Founder
+      </h2>
+
+      <h3>
+        Christopher Opande
+      </h3>
+
+      <p>
+        PhysioCenter was created by Christopher Opande
+        with a vision of developing an accessible platform
+        that can help people better understand sports
+        injuries and physical rehabilitation.
+      </p>
+
+      <p>
+        The idea grew from an interest in sports,
+        rehabilitation, community health education and
+        the challenges that athletes can experience when
+        appropriate injury information and rehabilitation
+        resources are difficult to access.
+      </p>
+
+      <p>
+        Through PhysioCenter, the goal is to connect
+        injury education, prevention, recovery information
+        and practical rehabilitation resources in one
+        easy-to-use platform.
+      </p>
+
+      <p>
+        The platform continues to develop with the aim of
+        making sports injury education more understandable,
+        organized and accessible.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       OUR FOCUS
+  ======================================================== -->
+
+  <section class="focus-section">
+
+    <div class="section-heading">
+
+      <h2>
+        Our Focus
+      </h2>
+
+      <p>
+        The platform is designed around the areas most
+        relevant to sports injury education and recovery.
+      </p>
+
+    </div>
+
+
+    <div class="focus-box">
+
+      <div class="focus-grid">
+
+
+        <div class="focus-item">
+
+          <h3>
+            Football
+          </h3>
+
+          <p>
+            Injury prevention and recovery
+          </p>
+
+        </div>
+
+
+        <div class="focus-item">
+
+          <h3>
+            Rugby
+          </h3>
+
+          <p>
+            Injury awareness and rehabilitation
+          </p>
+
+        </div>
+
+
+        <div class="focus-item">
+
+          <h3>
+            Volleyball
+          </h3>
+
+          <p>
+            Sports injury education
+          </p>
+
+        </div>
+
+
+        <div class="focus-item">
+
+          <h3>
+            Swimming
+          </h3>
+
+          <p>
+            Movement and injury management
+          </p>
+
+        </div>
+
+
+        <div class="focus-item">
+
+          <h3>
+            Handball
+          </h3>
+
+          <p>
+            Injury prevention and recovery
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       QUOTE
+  ======================================================== -->
+
+  <div class="quote-box">
+
+    <p>
+      "Success is no accident. It is hard work, perseverance,
+      learning, studying, sacrifice, and most of all,
+      love for what you are doing."
+      — Pelé
+    </p>
+
   </div>
 
-  <div style="max-width:900px; margin:auto; background:none; padding:20px; border-radius:8px; box-shadow:20px 8px rgba(0,0,0,0.1); margin-bottom:30px;">
-    <p style="text-align:card;">''Success is no accident. It is hard work, perseverance,
-     learning, studying, sacrifice, and most of all,
-      love for what you are doing'' — Pelé.</p>
-  </div>
 
-  <!-- Cards arranged as grid with detailed info -->
-  <div class="cards-grid">
+  <!-- =======================================================
+       GALLERY
+  ======================================================== -->
 
-    <!-- Our Purpose and Goals -->
-    <div class="card">
-      <div class="card-content">
-        <img src="opande1.jpg" alt="" class="card-img"/>
-        <h3> Purpose and Goals</h3>
-        <img src="go1.png" alt="Icon" width="50" height="50" />
-      </div>
-      <div class="details">
-        <p>We created this platform to serve as a trusted resource for those recovering from injuries. Whether you're an athlete, an older adult, or anyone facing the challenges of healing, we're here to guide you every step of the way.</p>
-      </div>
+  <section class="gallery-section">
+
+    <div class="section-heading">
+
+      <h2>
+        PhysioCenter in Focus
+      </h2>
+
+      <p>
+        A visual reminder of the importance of movement,
+        rehabilitation and active living.
+      </p>
+
     </div>
 
-    <!-- Our Mission -->
-    <div class="card">
-      <img src="opande2.jpg" alt="" class="card-img"/>
-      <div class="card-content">
-        <h3> Mission</h3>
-        <img src="go1.png" alt="Icon" width="50" height="50" />
+
+    <div class="gallery">
+
+      <div class="gallery-item large">
+
+        <img
+          src="jpg.23.jpg"
+          alt="Physiotherapy and sports environment"
+        >
+
       </div>
-      <div class="details">
-        <p>To empower individuals recovering from injuries by providing effective strategies, guidance, and support to facilitate their rehabilitation and recovery process.</p>
+
+
+      <div class="gallery-item">
+
+        <img
+          src="jpg.105.jpg"
+          alt="Sports rehabilitation environment"
+        >
+
       </div>
+
     </div>
 
-    <!-- Our Vision -->
-    <div class="card">
-      <img src="opande3.jpg" alt="" class="card-img"/>
-      <div class="card-content">
-        <h3> Vision</h3>
-        <img src="go1.png" alt="Icon" width="50" height="50" />
-      </div>
-      <div class="details">
-        <p>To become a trusted resource that inspires and assists injured individuals worldwide in achieving successful healing and reclaiming their well-being.</p>
-      </div>
-    </div>
+  </section>
 
-    <!-- Our Approach -->
-    <div class="card">
-      <img src="opande4.jpg" alt="" class="card-img"/>
-      <div class="card-content">
-        <h3> Approach</h3>
-        <img src="go1.png" alt="Icon" width="50" height="50" />
-      </div>
-      <div class="details">
-        <p>We believe recovery is a personalized journey. Our philosophy centers on evidence-based practices, holistic care, and empowering you with the tools to take control of your healing process.</p>
-      </div>
-    </div>
 
-    <!-- What You Can Expect -->
-    <div class="card">
-      <img src="opande5.jpg" alt="" class="card-img"/>
-      <div class="card-content">
-        <h3>What You Can Expect</h3>
-        <img src="go1.png" alt="Icon" width="50" height="50" />
-      </div>
-      <div class="details">
-        <p>Explore expert advice, practical tips, recovery strategies, and motivational stories designed to help you stay motivated and on track towards full recovery.</p>
-      </div>
-    </div>
+  <!-- =======================================================
+       BACK BUTTON
+  ======================================================== -->
 
-    <!-- The Founder -->
-    <div class="card">
-      <img src="opande6.png" alt="" class="card-img"/>
-      <div class="card-content">
-        <h3>The Founder</h3>
-        <img src="go1.png" alt="Icon" width="50" height="50" />
-      </div>
-      <div class="details">
-        <p>Christopher Opande's journey began with a simple vision—to create impactful solutions that inspire change and empower communities. Growing up in a small town, Christopher faced numerous challenges that fueled his determination to make a difference. With a passion for innovation and a heart dedicated to service, he pursued his dreams relentlessly.</p>
-        <p>Over the years, Christopher has dedicated his life to building initiatives that foster growth, education, and sustainable development. His leadership style combines integrity, creativity, and a deep understanding of the needs of those he serves. Through perseverance and a commitment to excellence, Christopher has transformed ideas into realities, leaving a lasting legacy of positive change. Today, Christopher Opande stands as a beacon of hope and a testament to the power of resilience and vision. His story continues to inspire many to pursue their passions and strive for a better future.</p>
-      </div>
-    </div>
+  <a
+    href="index.html"
+    class="back-button"
+  >
+    Back to Home
+  </a>
 
-  </div>
 
- <!-- Images section -->
-<div class="image-container" style="width:100%; max-width:600px; border-radius:8px; text-align:center;">
-</div>
-<div class="image-container" style="text-align:center;">
-  <img src="jpg.3.jpg" alt="Location Image 1" style="width:100%; max-width:500px; height:auto; margin:30px; border-radius:20px;">
-  <img src="jpg.4.jpg" alt="Location Image 2" style="width:100%; max-width:500px; height:auto; margin:30px; border-radius:20px;">
-</div>
- <div style="text-align:center; padding:10px; background-color:grey;">
-    <p>&copy; 2026 Physiotherapy & Sports Injury Center. All rights reserved.</p>
-  </div>
-<!-- Footer -->
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+  <p>
+    &copy; 2026 <strong>PhysioCenter</strong>.
+    All rights reserved.
+  </p>
+
+  <p>
+    Sports Injury Education & Rehabilitation Resources
+  </p>
+
+</footer>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   MODE SYSTEM
+========================================================= */
+
+function setMode(mode) {
+
+  document.body.classList.remove(
+    "red-mode",
+    "green-mode",
+    "health-mode"
+  );
+
+
+  /* DARK */
+
+  if (mode === "dark") {
+
+    document.body.style.background = "#0F172A";
+
+  }
+
+
+  /* RED */
+
+  else if (mode === "red") {
+
+    document.body.classList.add("red-mode");
+
+    document.body.style.background = "";
+
+  }
+
+
+  /* GREEN */
+
+  else if (mode === "green") {
+
+    document.body.classList.add("green-mode");
+
+    document.body.style.background = "";
+
+  }
+
+
+  /* HEALTH */
+
+  else if (mode === "health") {
+
+    document.body.classList.add("health-mode");
+
+    document.body.style.background = "";
+
+  }
+
+
+  /* SAVE MODE */
+
+  localStorage.setItem(
+    "physioColorMode",
+    mode
+  );
+
+}
+
+
+/* =========================================================
+   LOAD SAVED MODE
+========================================================= */
+
+window.addEventListener(
+  "DOMContentLoaded",
+  function() {
+
+    const savedMode =
+      localStorage.getItem(
+        "physioColorMode"
+      );
+
+    if (savedMode) {
+
+      setMode(savedMode);
+
+    }
+
+    else {
+
+      setMode("dark");
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   MOBILE SERVICES MENU
+========================================================= */
+
+const servicesLink =
+  document.getElementById(
+    "servicesLink"
+  );
+
+const servicesItem =
+  document.querySelector(
+    ".services-item"
+  );
+
+
+servicesLink.addEventListener(
+  "click",
+  function(event) {
+
+    if (window.innerWidth <= 700) {
+
+      event.preventDefault();
+
+      servicesItem.classList.toggle(
+        "services-open"
+      );
+
+    }
+
+  }
+);
+
+</script>
+
 
 </body>
+
 </html>
